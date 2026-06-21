@@ -1,0 +1,997 @@
+use college_canteen_db
+switched to db college_canteen_db
+db.createCollection("students")
+db.createCollection("categories")
+db.createCollection("food_items")
+db.createCollection("orders")
+db.createCollection("payments")
+db.createCollection("inventory")
+db.createCollection("suppliers")
+db.createCollection("purchases")
+db.createCollection("staff")
+db.createCollection("feedback")
+{ ok: 1 }
+db.students.insertMany([
+  {
+    student_id: 1,
+    student_name: "Saran",
+    department: "CSE",
+    year: 3,
+    phone_number: "9876543210"
+  },
+  {
+    student_id: 2,
+    student_name: "Priya",
+    department: "ECE",
+    year: 2,
+    phone_number: "9876501234"
+  },
+  {
+    student_id: 3,
+    student_name: "Rahul",
+    department: "EEE",
+    year: 4,
+    phone_number: "9123456780"
+  },
+  {
+    student_id: 4,
+    student_name: "Greeshma",
+    department: "CSE",
+    year: 3,
+    phone_number: "9001234567"
+  },
+  {
+    student_id: 5,
+    student_name: "Kiran",
+    department: "MBA",
+    year: 1,
+    phone_number: "9988776655"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a380faa3cf9b5454a6d8492'),
+    '1': ObjectId('6a380faa3cf9b5454a6d8493'),
+    '2': ObjectId('6a380faa3cf9b5454a6d8494'),
+    '3': ObjectId('6a380faa3cf9b5454a6d8495'),
+    '4': ObjectId('6a380faa3cf9b5454a6d8496')
+  }
+}
+db.categories.insertMany([
+  { category_id: 1, category_name: "Breakfast" },
+  { category_id: 2, category_name: "Lunch" },
+  { category_id: 3, category_name: "Snacks" },
+  { category_id: 4, category_name: "Beverages" },
+  { category_id: 5, category_name: "Desserts" }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a380fb53cf9b5454a6d8497'),
+    '1': ObjectId('6a380fb53cf9b5454a6d8498'),
+    '2': ObjectId('6a380fb53cf9b5454a6d8499'),
+    '3': ObjectId('6a380fb53cf9b5454a6d849a'),
+    '4': ObjectId('6a380fb53cf9b5454a6d849b')
+  }
+}
+db.food_items.insertMany([
+  {
+    food_id: 101,
+    food_name: "Idli",
+    category_id: 1,
+    category_name: "Breakfast",
+    price: 30,
+    availability: true
+  },
+  {
+    food_id: 102,
+    food_name: "Dosa",
+    category_id: 1,
+    category_name: "Breakfast",
+    price: 40,
+    availability: true
+  },
+  {
+    food_id: 103,
+    food_name: "Veg Burger",
+    category_id: 3,
+    category_name: "Snacks",
+    price: 60,
+    availability: true
+  },
+  {
+    food_id: 104,
+    food_name: "Coffee",
+    category_id: 4,
+    category_name: "Beverages",
+    price: 20,
+    availability: true
+  },
+  {
+    food_id: 105,
+    food_name: "Meals",
+    category_id: 2,
+    category_name: "Lunch",
+    price: 80,
+    availability: true
+  },
+  {
+    food_id: 106,
+    food_name: "Ice Cream",
+    category_id: 5,
+    category_name: "Desserts",
+    price: 50,
+    availability: false
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a380fdd3cf9b5454a6d849c'),
+    '1': ObjectId('6a380fdd3cf9b5454a6d849d'),
+    '2': ObjectId('6a380fdd3cf9b5454a6d849e'),
+    '3': ObjectId('6a380fdd3cf9b5454a6d849f'),
+    '4': ObjectId('6a380fdd3cf9b5454a6d84a0'),
+    '5': ObjectId('6a380fdd3cf9b5454a6d84a1')
+  }
+}
+db.orders.insertMany([
+  {
+    order_id: 1001,
+    student_id: 1,
+    order_date: new Date("2026-06-20"),
+    items: [
+      { food_id: 103, food_name: "Veg Burger", quantity: 2, price: 60 },
+      { food_id: 104, food_name: "Coffee", quantity: 1, price: 20 }
+    ],
+    total_amount: 140,
+    status: "Delivered"
+  },
+  {
+    order_id: 1002,
+    student_id: 2,
+    order_date: new Date("2026-06-20"),
+    items: [
+      { food_id: 101, food_name: "Idli", quantity: 2, price: 30 },
+      { food_id: 104, food_name: "Coffee", quantity: 2, price: 20 }
+    ],
+    total_amount: 100,
+    status: "Ready"
+  },
+  {
+    order_id: 1003,
+    student_id: 4,
+    order_date: new Date("2026-06-21"),
+    items: [
+      { food_id: 105, food_name: "Meals", quantity: 1, price: 80 },
+      { food_id: 104, food_name: "Coffee", quantity: 1, price: 20 }
+    ],
+    total_amount: 100,
+    status: "Pending"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a380fec3cf9b5454a6d84a2'),
+    '1': ObjectId('6a380fec3cf9b5454a6d84a3'),
+    '2': ObjectId('6a380fec3cf9b5454a6d84a4')
+  }
+}
+db.payments.insertMany([
+  {
+    payment_id: 5001,
+    order_id: 1001,
+    amount: 140,
+    payment_method: "UPI",
+    payment_date: new Date("2026-06-20")
+  },
+  {
+    payment_id: 5002,
+    order_id: 1002,
+    amount: 100,
+    payment_method: "Cash",
+    payment_date: new Date("2026-06-20")
+  },
+  {
+    payment_id: 5003,
+    order_id: 1003,
+    amount: 100,
+    payment_method: "Debit Card",
+    payment_date: new Date("2026-06-21")
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a380ff73cf9b5454a6d84a5'),
+    '1': ObjectId('6a380ff73cf9b5454a6d84a6'),
+    '2': ObjectId('6a380ff73cf9b5454a6d84a7')
+  }
+}
+db.inventory.insertMany([
+  {
+    inventory_id: 201,
+    item_name: "Rice",
+    quantity_available: 50,
+    unit: "kg",
+    minimum_stock: 10
+  },
+  {
+    inventory_id: 202,
+    item_name: "Oil",
+    quantity_available: 15,
+    unit: "litres",
+    minimum_stock: 5
+  },
+  {
+    inventory_id: 203,
+    item_name: "Milk",
+    quantity_available: 8,
+    unit: "litres",
+    minimum_stock: 10
+  },
+  {
+    inventory_id: 204,
+    item_name: "Burger Buns",
+    quantity_available: 25,
+    unit: "pieces",
+    minimum_stock: 10
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3810093cf9b5454a6d84a8'),
+    '1': ObjectId('6a3810093cf9b5454a6d84a9'),
+    '2': ObjectId('6a3810093cf9b5454a6d84aa'),
+    '3': ObjectId('6a3810093cf9b5454a6d84ab')
+  }
+}
+db.suppliers.insertMany([
+  {
+    supplier_id: 301,
+    supplier_name: "Fresh Foods Supply",
+    phone: "9876001111",
+    address: "Hyderabad"
+  },
+  {
+    supplier_id: 302,
+    supplier_name: "Daily Needs Traders",
+    phone: "9876002222",
+    address: "Vijayawada"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3810163cf9b5454a6d84ac'),
+    '1': ObjectId('6a3810163cf9b5454a6d84ad')
+  }
+}
+db.purchases.insertMany([
+  {
+    purchase_id: 4001,
+    supplier_id: 301,
+    purchase_date: new Date("2026-06-18"),
+    items: [
+      { inventory_id: 201, item_name: "Rice", quantity: 20, cost: 1000 },
+      { inventory_id: 202, item_name: "Oil", quantity: 10, cost: 1200 }
+    ],
+    total_cost: 2200
+  },
+  {
+    purchase_id: 4002,
+    supplier_id: 302,
+    purchase_date: new Date("2026-06-19"),
+    items: [
+      { inventory_id: 203, item_name: "Milk", quantity: 15, cost: 750 },
+      { inventory_id: 204, item_name: "Burger Buns", quantity: 30, cost: 600 }
+    ],
+    total_cost: 1350
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a3810223cf9b5454a6d84ae'),
+    '1': ObjectId('6a3810223cf9b5454a6d84af')
+  }
+}
+db.staff.insertMany([
+  {
+    staff_id: 601,
+    staff_name: "Ramesh",
+    position: "Cashier",
+    salary: 18000,
+    phone: "9877001111"
+  },
+  {
+    staff_id: 602,
+    staff_name: "Lakshmi",
+    position: "Chef",
+    salary: 22000,
+    phone: "9877002222"
+  },
+  {
+    staff_id: 603,
+    staff_name: "Mohan",
+    position: "Manager",
+    salary: 30000,
+    phone: "9877003333"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a38102d3cf9b5454a6d84b0'),
+    '1': ObjectId('6a38102d3cf9b5454a6d84b1'),
+    '2': ObjectId('6a38102d3cf9b5454a6d84b2')
+  }
+}
+db.feedback.insertMany([
+  {
+    feedback_id: 701,
+    student_id: 1,
+    rating: 5,
+    comments: "Food is very tasty",
+    feedback_date: new Date("2026-06-20")
+  },
+  {
+    feedback_id: 702,
+    student_id: 2,
+    rating: 4,
+    comments: "Good service",
+    feedback_date: new Date("2026-06-20")
+  },
+  {
+    feedback_id: 703,
+    student_id: 4,
+    rating: 3,
+    comments: "Need faster delivery",
+    feedback_date: new Date("2026-06-21")
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a38103e3cf9b5454a6d84b3'),
+    '1': ObjectId('6a38103e3cf9b5454a6d84b4'),
+    '2': ObjectId('6a38103e3cf9b5454a6d84b5')
+  }
+}
+db.students.find()
+db.students.find({}, { _id: 0, student_name: 1, department: 1 })
+db.students.find({ department: "CSE" })
+db.students.find({ year: 3 })
+db.students.find({ student_name: /^P/i })
+db.students.updateOne(
+  { student_id: 1 },
+  { $set: { phone_number: "9999999999" } }
+)
+db.students.deleteOne({ student_id: 5 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.categories.find()
+db.categories.find({ category_name: "Breakfast" })
+db.categories.updateOne(
+  { category_id: 5 },
+  { $set: { category_name: "Sweets" } }
+)
+db.categories.deleteOne({ category_id: 5 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.food_items.find()
+db.food_items.find({ availability: true })
+db.food_items.find({ category_name: "Snacks" })
+// Find food items costing more than 40
+db.food_items.find({ price: { $gt: 40 } })
+db.food_items.find({ price: { $lt: 50 } })
+db.food_items.find({ food_name: /^C/i })
+db.food_items.find().sort({ price: 1 })
+db.food_items.find().sort({ price: -1 }).limit(3)
+db.food_items.updateOne(
+  { food_id: 103 },
+  { $set: { price: 65 } }
+)
+db.food_items.updateOne(
+  { food_id: 105 },
+  { $set: { availability: false } }
+)
+db.food_items.deleteOne({ food_id: 106 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.food_items.find()
+db.food_items.find({ availability: true })
+db.food_items.find({ category_name: "Snacks" })
+db.food_items.find({ price: { $gt: 40 } })
+db.food_items.find({ price: { $lt: 50 } })
+db.food_items.find({ food_name: /^C/i })
+db.food_items.find().sort({ price: 1 })
+db.food_items.find().sort({ price: -1 }).limit(3)
+db.food_items.updateOne(
+  { food_id: 103 },
+  { $set: { price: 65 } }
+)
+db.food_items.updateOne(
+  { food_id: 105 },
+  { $set: { availability: false } }
+)
+db.food_items.deleteOne({ food_id: 106 })
+{
+  acknowledged: true,
+  deletedCount: 0
+}
+db.payments.find()
+db.payments.find({ payment_method: "UPI" })
+db.payments.find({ payment_method: "Cash" })
+db.payments.updateOne(
+  { payment_id: 5002 },
+  { $set: { payment_method: "Credit Card" } }
+)
+db.payments.deleteOne({ payment_id: 5002 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.inventory.find()
+db.inventory.find({
+  $expr: { $lt: ["$quantity_available", "$minimum_stock"] }
+})
+db.inventory.find({ unit: "litres" })
+db.inventory.updateOne(
+  { inventory_id: 203 },
+  { $inc: { quantity_available: 5 } }
+)
+db.inventory.deleteOne({ inventory_id: 204 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.suppliers.find()
+db.suppliers.find({ address: "Hyderabad" })
+db.suppliers.updateOne(
+  { supplier_id: 301 },
+  { $set: { phone: "9000001111" } }
+)
+db.suppliers.deleteOne({ supplier_id: 302 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.purchases.find()
+db.purchases.find({ supplier_id: 301 })
+db.purchases.updateOne(
+  { purchase_id: 4001 },
+  { $set: { total_cost: 2500 } }
+)
+db.purchases.deleteOne({ purchase_id: 4002 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.staff.find()
+db.staff.find({ position: "Chef" })
+db.staff.updateOne(
+  { staff_id: 602 },
+  { $set: { salary: 25000 } }
+)
+db.staff.deleteOne({ staff_id: 603 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.feedback.find()
+db.feedback.find({ rating: 5 })
+db.feedback.find({ rating: { $gt: 3 } })
+db.feedback.updateOne(
+  { feedback_id: 703 },
+  { $set: { comments: "Food is good but delivery can be faster" } }
+)
+db.feedback.deleteOne({ feedback_id: 702 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.students.countDocuments()
+db.orders.countDocuments()
+db.food_items.countDocuments({ availability: true })
+db.suppliers.countDocuments()
+db.feedback.countDocuments()
+2
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      total_students: { $sum: 1 }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      average_price: { $avg: "$price" }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      max_price: { $max: "$price" }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      min_price: { $min: "$price" }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_sales: { $sum: "$total_amount" }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      total_amount: { $sum: "$total_amount" },
+      total_orders: { $sum: 1 }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$student_id",
+      total_orders: { $sum: 1 }
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$payment_method",
+      total_amount: { $sum: "$amount" }
+    }
+  }
+])
+  {
+    $group: {
+      _id: null,
+      average_rating: { $avg: "$rating" }
+    }
+  }
+])
+db.feedback.aggregate([
+  {
+    $group: {
+      _id: "$rating",
+      total_feedbacks: { $sum: 1 }
+    }
+  }
+])
+db.purchases.aggregate([
+  {
+    $group: {
+      _id: "$supplier_id",
+      total_purchase_cost: { $sum: "$total_cost" }
+    }
+  }
+])
+db.inventory.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_stock: { $sum: "$quantity_available" }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      total_quantity: { $sum: "$items.quantity" }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      revenue: {
+        $sum: { $multiply: ["$items.quantity", "$items.price"] }
+      }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      total_quantity: { $sum: "$items.quantity" }
+    }
+  },
+  { $sort: { total_quantity: -1 } },
+  { $limit: 1 }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$order_date",
+      total_sales: { $sum: "$total_amount" },
+      total_orders: { $sum: 1 }
+    }
+  },
+  { $sort: { _id: 1 } }
+])
+SyntaxError: Missing semicolon. (69:20)
+
+  67 |     $group: {
+  68 |       _id: null,
+> 69 |       average_rating: { $avg: "$rating" }
+     |                     ^
+  70 |     }
+  71 |   }
+  72 | ])
+
+db.students.aggregate([
+  {
+    $group: {
+      _id: "$department",
+      total_students: { $sum: 1 }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      average_price: { $avg: "$price" }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      max_price: { $max: "$price" }
+    }
+  }
+])
+db.food_items.aggregate([
+  {
+    $group: {
+      _id: null,
+      min_price: { $min: "$price" }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_sales: { $sum: "$total_amount" }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$status",
+      total_amount: { $sum: "$total_amount" },
+      total_orders: { $sum: 1 }
+    }
+  }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$student_id",
+      total_orders: { $sum: 1 }
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$payment_method",
+      total_amount: { $sum: "$amount" }
+    }
+  }
+])
+db.feedback.aggregate([
+  {
+    $group: {
+      _id: null,
+      average_rating: { $avg: "$rating" }
+    }
+  }
+])
+db.feedback.aggregate([
+  {
+    $group: {
+      _id: "$rating",
+      total_feedbacks: { $sum: 1 }
+    }
+  }
+])
+db.purchases.aggregate([
+  {
+    $group: {
+      _id: "$supplier_id",
+      total_purchase_cost: { $sum: "$total_cost" }
+    }
+  }
+])
+db.inventory.aggregate([
+  {
+    $group: {
+      _id: null,
+      total_stock: { $sum: "$quantity_available" }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      total_quantity: { $sum: "$items.quantity" }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      revenue: {
+        $sum: { $multiply: ["$items.quantity", "$items.price"] }
+      }
+    }
+  }
+])
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      total_quantity: { $sum: "$items.quantity" }
+    }
+  },
+  { $sort: { total_quantity: -1 } },
+  { $limit: 1 }
+])
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$order_date",
+      total_sales: { $sum: "$total_amount" },
+      total_orders: { $sum: 1 }
+    }
+  },
+  { $sort: { _id: 1 } }
+])
+{
+  _id: 2026-06-20T00:00:00.000Z,
+  total_sales: 240,
+  total_orders: 2
+}
+{
+  _id: 2026-06-21T00:00:00.000Z,
+  total_sales: 100,
+  total_orders: 1
+}
+db.orders.aggregate([
+  {
+    $lookup: {
+      from: "students",
+      localField: "student_id",
+      foreignField: "student_id",
+      as: "student_details"
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $lookup: {
+      from: "orders",
+      localField: "order_id",
+      foreignField: "order_id",
+      as: "order_info"
+    }
+  }
+])
+db.purchases.aggregate([
+  {
+    $lookup: {
+      from: "suppliers",
+      localField: "supplier_id",
+      foreignField: "supplier_id",
+      as: "supplier_info"
+    }
+  }
+])
+db.feedback.aggregate([
+  {
+    $lookup: {
+      from: "students",
+      localField: "student_id",
+      foreignField: "student_id",
+      as: "student_info"
+    }
+  }
+])
+db.feedback.aggregate([
+  {
+    $lookup: {
+      from: "students",
+      localField: "student_id",
+      foreignField: "student_id",
+      as: "student"
+    }
+  },
+  { $unwind: "$student" },
+  {
+    $match: {
+      "student.department": "CSE"
+    }
+  }
+])
+{
+  _id: ObjectId('6a38103e3cf9b5454a6d84b3'),
+  feedback_id: 701,
+  student_id: 1,
+  rating: 5,
+  comments: 'Food is very tasty',
+  feedback_date: 2026-06-20T00:00:00.000Z,
+  student: {
+    _id: ObjectId('6a380faa3cf9b5454a6d8492'),
+    student_id: 1,
+    student_name: 'Saran',
+    department: 'CSE',
+    year: 3,
+    phone_number: '9999999999'
+  }
+}
+{
+  _id: ObjectId('6a38103e3cf9b5454a6d84b5'),
+  feedback_id: 703,
+  student_id: 4,
+  rating: 3,
+  comments: 'Food is good but delivery can be faster',
+  feedback_date: 2026-06-21T00:00:00.000Z,
+  student: {
+    _id: ObjectId('6a380faa3cf9b5454a6d8495'),
+    student_id: 4,
+    student_name: 'Greeshma',
+    department: 'CSE',
+    year: 3,
+    phone_number: '9001234567'
+  }
+}
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$student_id",
+      total_orders: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      total_orders: { $gt: 1 }
+    }
+  }
+])
+db.food_items.find({ availability: false })
+db.inventory.find({
+  $expr: { $lt: ["$quantity_available", "$minimum_stock"] }
+})
+db.feedback.find({ rating: { $gt: 3 } })
+{
+  _id: ObjectId('6a38103e3cf9b5454a6d84b3'),
+  feedback_id: 701,
+  student_id: 1,
+  rating: 5,
+  comments: 'Food is very tasty',
+  feedback_date: 2026-06-20T00:00:00.000Z
+}
+db.students.createIndex({ student_id: 1 })
+db.food_items.createIndex({ food_id: 1 })
+db.orders.createIndex({ order_id: 1 })
+db.payments.createIndex({ payment_id: 1 })
+db.suppliers.createIndex({ supplier_id: 1 })
+db.inventory.createIndex({ inventory_id: 1 })
+db.feedback.createIndex({ feedback_id: 1 })
+feedback_id_1
+
+db.orders.aggregate([
+  {
+    $group: {
+      _id: "$order_date",
+      total_orders: { $sum: 1 },
+      total_sales: { $sum: "$total_amount" }
+    }
+  }
+])
+db.payments.aggregate([
+  {
+    $group: {
+      _id: "$payment_method",
+      total_amount: { $sum: "$amount" }
+    }
+  }
+])
+db.inventory.find({
+  $expr: { $lt: ["$quantity_available", "$minimum_stock"] }
+})
+db.orders.aggregate([
+  { $unwind: "$items" },
+  {
+    $group: {
+      _id: "$items.food_name",
+      total_ordered: { $sum: "$items.quantity" }
+    }
+  },
+  { $sort: { total_ordered: -1 } },
+  { $limit: 1 }
+])
+db.feedback.aggregate([
+  {
+    $group: {
+      _id: "$rating",
+      total_feedbacks: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 3,
+  total_feedbacks: 1
+}
+{
+  _id: 5,
+  total_feedbacks: 1
+}
+db.students.insertOne({
+  student_id: 6,
+  student_name: "Anjali",
+  department: "BBA",
+  year: 2,
+  phone_number: "9012345678"
+})
+
+db.food_items.insertOne({
+  food_id: 107,
+  food_name: "Tea",
+  category_id: 4,
+  category_name: "Beverages",
+  price: 15,
+  availability: true
+})
+
+db.inventory.insertOne({
+  inventory_id: 205,
+  item_name: "Sugar",
+  quantity_available: 12,
+  unit: "kg",
+  minimum_stock: 5
+})
